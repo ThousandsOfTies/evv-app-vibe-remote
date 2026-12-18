@@ -2,7 +2,7 @@
 
 このパッケージは[Codex状態ブリッジ](docs-codex-bridge.md)と
 [CompactUi](compact-ui/README.md)を提供します。M5StickC Plus2の導入・実機接続は
-[GarVibeRemote-M5StickC](https://github.com/ThousandsOfTies/GarVibeRemote-M5StickC/blob/main/README.md)の手順を使用します。
+[EvvVibeRemote-M5StickC](https://github.com/ThousandsOfTies/EvvVibeRemote-M5StickC/blob/main/README.md)の手順を使用します。
 
 以下は別の任意機能であるVS Code拡張の説明です。Codex Productの導入には不要です。
 

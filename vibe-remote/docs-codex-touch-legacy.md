@@ -4,7 +4,7 @@
 単一セッション、タッチ／長押し、シミュレータ一括起動に関する説明は、この旧構成の範囲です。
 現在の共通ブリッジは[Codex状態ブリッジ](docs-codex-bridge.md)、Plus2の縦画面は
 [CompactUi](compact-ui/README.md)、実機導入は
-[GarVibeRemote-M5StickC](https://github.com/ThousandsOfTies/GarVibeRemote-M5StickC/blob/main/README.md)を参照してください。
+[EvvVibeRemote-M5StickC](https://github.com/ThousandsOfTies/EvvVibeRemote-M5StickC/blob/main/README.md)を参照してください。
 Plus2へ以下のHook実行承認設定やT-Watch用起動処理を移植しないでください。
 
 Codexのライフサイクルイベントを受け取り、Vibe Remoteの`hello` / `ack` /

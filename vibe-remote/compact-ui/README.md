@@ -4,7 +4,7 @@ M5StickC Plus2向け**135×240の縦画面**。C++の`CompactUi`はLVGL 7とArdu
 ブラウザ・通信・GPIO処理を持ちません。実機にはLVGLの表示ドライバと物理ボタンのedgeを接続します。
 日本語フォントは`../touch-ui/vibe_jp_16.c`を共有します（同ディレクトリのOFL.txt参照）。
 
-現在の実機ラッパーは[GarVibeRemote-M5StickC](https://github.com/ThousandsOfTies/GarVibeRemote-M5StickC/blob/main/firmware/stickc-plus2/README.md)の
+現在の実機ラッパーは[EvvVibeRemote-M5StickC](https://github.com/ThousandsOfTies/EvvVibeRemote-M5StickC/blob/main/firmware/stickc-plus2/README.md)の
 `firmware/stickc-plus2/`です。同ProductのWebシミュレータも、このUIをWASMとして使用します。
 実機との接続はProductのUSB／SPP中継で行います。
 

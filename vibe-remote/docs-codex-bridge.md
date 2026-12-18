@@ -8,7 +8,7 @@ VS Codeを起動する必要はありません。実機の接続、チャット�
 
 | 用途                              | 実装・手順                                                                                                                                                             | 操作・接続                                      |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| 現在のM5StickC Plus2              | [Product導入手順](https://github.com/ThousandsOfTies/GarVibeRemote-M5StickC/blob/main/README.md)、Productの`firmware/stickc-plus2/`、[CompactUi](compact-ui/README.md) | USB／SPP。Cで選択、Aで決定、Bで一覧／戻る       |
+| 現在のM5StickC Plus2              | [Product導入手順](https://github.com/ThousandsOfTies/EvvVibeRemote-M5StickC/blob/main/README.md)、Productの`firmware/stickc-plus2/`、[CompactUi](compact-ui/README.md) | USB／SPP。Cで選択、Aで決定、Bで一覧／戻る       |
 | Plus2のWebシミュレータ            | 同じProductの`simulation/`とCompactUiのWASM                                                                                                                            | 実機と同じ画面。`?live=1`は本番状態の閲覧専用   |
 | 旧T-WatchのタッチUI・Hook実行承認 | [旧構成の記録](docs-codex-touch-legacy.md)                                                                                                                             | タッチ／長押し。現在のPlus2の手順には使用しない |
 
@@ -55,7 +55,7 @@ Plus2のトークンはPCの中継が保持し、実機・公開ファイル・�
 ## 起動
 
 通常の実機導入では、Productの
-[導入ガイド](https://github.com/ThousandsOfTies/GarVibeRemote-M5StickC/blob/main/docs/INSTALL.md)を使用します。
+[導入ガイド](https://github.com/ThousandsOfTies/EvvVibeRemote-M5StickC/blob/main/docs/INSTALL.md)を使用します。
 以下は共有Appのブリッジだけを開発・検証するときの入口です。
 
 ```sh
@@ -123,5 +123,5 @@ npm test
 
 共有Appの試験は認証、セッション・質問の隔離、期限、回答の配送を確認します。
 Product側のPC・実機・WASMの検証手順は
-[Product README](https://github.com/ThousandsOfTies/GarVibeRemote-M5StickC/blob/main/README.md#開発時の検証)を参照してください。
+[Product README](https://github.com/ThousandsOfTies/EvvVibeRemote-M5StickC/blob/main/README.md#開発時の検証)を参照してください。
 旧T-Watchのタッチ・長押し試験とは別の経路です。

@@ -10,7 +10,7 @@ Cで選択、Aを押して離すと決定、Bでセッション一覧／戻る�
 
 ## 作業入口
 
-- [Product README](https://github.com/ThousandsOfTies/GarVibeRemote-M5StickC/blob/main/README.md)：導入、実機、接続、検証の全手順。
+- [Product README](https://github.com/ThousandsOfTies/EvvVibeRemote-M5StickC/blob/main/README.md)：導入、実機、接続、検証の全手順。
 - [Codexブリッジ](../vibe-remote/docs-codex-bridge.md)：共有PCサーバーのAPI・責務。
 - [CompactUi](../vibe-remote/compact-ui/README.md)：実機とWASMで共通の画面・操作。
 - [VS Code連携](../vibe-remote/README.md)：別の任意機能。Codex Productの導入には不要。

@@ -1,11 +1,11 @@
-# gar-vibe-remote
+# evv-app-vibe-remote
 
 Vibe Remoteの共有コードです。Codexの状態・質問ブリッジと、M5StickC Plus2向けの縦画面UIを提供します。
 実機はBluetooth Classic SPPまたはUSBシリアルでPCへ接続します。
 
 | 用途                                            | 入口                                                                                                    |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Plus2の導入・書き込み・ペアリング               | [GarVibeRemote-M5StickC](https://github.com/ThousandsOfTies/GarVibeRemote-M5StickC/blob/main/README.md) |
+| Plus2の導入・書き込み・ペアリング               | [EvvVibeRemote-M5StickC](https://github.com/ThousandsOfTies/EvvVibeRemote-M5StickC/blob/main/README.md) |
 | Codexの状態・複数チャット・選択式質問           | [Codexブリッジ](vibe-remote/docs-codex-bridge.md)                                                       |
 | 135×240の画面・スクロール・A／B／C操作          | [CompactUi](vibe-remote/compact-ui/README.md)                                                           |
 | PC内のVS Code状態ビューア・任意の承認ブローカー | [VS Code連携](vibe-remote/README.md)                                                                    |
