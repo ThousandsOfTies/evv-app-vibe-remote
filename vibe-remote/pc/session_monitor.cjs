@@ -86,7 +86,12 @@ function selectSessions(threads, config, previous = []) {
   };
 }
 
-module.exports = function createSessionMonitor({CodexAppClient, findRollout, startChatQuestions, defaultJournalRoot}) {
+module.exports = function createSessionMonitor({
+  CodexAppClient,
+  findRollout,
+  startChatQuestions,
+  defaultJournalRoot
+}) {
   async function startSessionMonitor({
     config,
     app,
@@ -251,7 +256,9 @@ module.exports = function createSessionMonitor({CodexAppClient, findRollout, sta
         workers.clear();
         try {
           await post([], true);
-        } catch {}
+        } catch {
+          // The receiver may already have stopped during shutdown.
+        }
         if (!app) client.close();
       }
     };

@@ -3,7 +3,7 @@
 const path = require('node:path');
 const { readPcConfig } = require('./pc_config.cjs');
 
-module.exports = function run({startChatQuestions, startSessions, journalRoot}) {
+module.exports = function run({ startChatQuestions, startSessions, journalRoot }) {
   async function main() {
     const i = process.argv.indexOf('--config');
     if (i < 0 || !process.argv[i + 1]) throw Error('Use --config with private PC settings');
@@ -23,9 +23,9 @@ module.exports = function run({startChatQuestions, startSessions, journalRoot}) 
     for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => void service.close());
   }
   return main().catch(() => {
-      console.error(
-        '質問連携を開始できません。選択中のチャット・PCブリッジ・Codex Appとの接続を確認してください。'
-      );
-      process.exitCode = 1;
-    });
+    console.error(
+      '質問連携を開始できません。選択中のチャット・PCブリッジ・Codex Appとの接続を確認してください。'
+    );
+    process.exitCode = 1;
+  });
 };

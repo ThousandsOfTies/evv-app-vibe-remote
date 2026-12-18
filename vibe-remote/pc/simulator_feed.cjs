@@ -3,7 +3,7 @@
 const http = require('node:http');
 const { readPcConfig } = require('./pc_config.cjs');
 
-async function startSimulatorFeed(options, {compactState, stateEndpoint}) {
+async function startSimulatorFeed(options, { compactState, stateEndpoint }) {
   const { WebSocket, WebSocketServer, token } = options;
   const now = options.now ?? Date.now,
     log = options.onEvent ?? (() => {});
@@ -84,9 +84,18 @@ async function startSimulatorFeed(options, {compactState, stateEndpoint}) {
     });
   }
   const server = http.createServer((req, res) => {
-    if(stateEndpoint && req.method==='GET' && req.url==='/state' && /^(127\.0\.0\.1|localhost):\d+$/.test(req.headers.host??'') && (!req.headers.origin||origins.has(req.headers.origin))) {
-      res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});
-      res.end(JSON.stringify({connected:connected(),sessions:connected()?latest.sessions:[]}));return;
+    if (
+      stateEndpoint &&
+      req.method === 'GET' &&
+      req.url === '/state' &&
+      /^(127\.0\.0\.1|localhost):\d+$/.test(req.headers.host ?? '') &&
+      (!req.headers.origin || origins.has(req.headers.origin))
+    ) {
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+      res.end(
+        JSON.stringify({ connected: connected(), sessions: connected() ? latest.sessions : [] })
+      );
+      return;
     }
 
     const host = req.headers.host ?? '';
@@ -157,17 +166,20 @@ async function main(settings) {
   if (![port, panelPort].every((p) => Number.isInteger(p) && p > 0 && p <= 65535))
     throw Error('config');
   const { WebSocket, WebSocketServer } = require('ws');
-  const feed = await startSimulatorFeed({
-    WebSocket,
-    WebSocketServer,
-    token: config.token,
-    url: `ws://127.0.0.1:${config.port}`,
-    port,
-    sessionId: config.sessionId,
-    label: config.label,
-    origins: [`http://127.0.0.1:${panelPort}`, `http://localhost:${panelPort}`],
-    onEvent: (event) => console.log(JSON.stringify(event))
-  }, settings);
+  const feed = await startSimulatorFeed(
+    {
+      WebSocket,
+      WebSocketServer,
+      token: config.token,
+      url: `ws://127.0.0.1:${config.port}`,
+      port,
+      sessionId: config.sessionId,
+      label: config.label,
+      origins: [`http://127.0.0.1:${panelPort}`, `http://localhost:${panelPort}`],
+      onEvent: (event) => console.log(JSON.stringify(event))
+    },
+    settings
+  );
   console.log(
     JSON.stringify({ event: 'simulator-feed-listening', port: feed.port, mode: 'read-only' })
   );

@@ -20,7 +20,9 @@ class JsonLines {
             this.receive(
               JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.from(this.parts)))
             );
-          } catch {}
+          } catch {
+            // Discard this frame and resume decoding at the next line.
+          }
         }
         this.reset();
       } else if (!this.dropping && byte !== 13) {
@@ -37,7 +39,7 @@ class JsonLines {
   }
 }
 const text = (value, limit) => typeof value === 'string' && Buffer.byteLength(value) <= limit;
-function compactState(value, fallback = {}, {freeText = false} = {}) {
+function compactState(value, fallback = {}, { freeText = false } = {}) {
   if (!value || value.type !== 'state') throw Error('state');
   const session = value.session ?? {
     id: fallback.sessionId || 'codex-monitor',
@@ -71,7 +73,9 @@ function compactState(value, fallback = {}, {freeText = false} = {}) {
       ui: {
         id: ui.id,
         state: ui.state ?? 'waiting',
-        ...(freeText && ui.freeText === true && !needsHold && ui.source === 'chat-choice' ? {freeText:true} : {}),
+        ...(freeText && ui.freeText === true && !needsHold && ui.source === 'chat-choice'
+          ? { freeText: true }
+          : {}),
         message: needsHold ? 'PCで承認してください。' : (ui.message ?? ''),
         actions: needsHold
           ? []
