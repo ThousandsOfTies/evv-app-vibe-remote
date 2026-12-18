@@ -26,7 +26,7 @@ def watch_decision(event, config):
                          (event.get("tool_name", "tool"), event.get("cwd", ""), details))
     if len(message) > 1000:
         return {}  # Large patches/inputs remain on the PC; never truncate an approval.
-    spec = importlib.util.spec_from_file_location("gar_watch_input", Path(__file__).with_name("watch-input.py"))
+    spec = importlib.util.spec_from_file_location("evv_watch_input", Path(__file__).with_name("watch-input.py"))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     result = module.WatchInput(config).ask(
